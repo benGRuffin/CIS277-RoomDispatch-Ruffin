@@ -1,0 +1,38 @@
+CIS 277 | Campus Help Desk Dispatch
+
+Extract the whole ZIP into a new lab folder. Keep the tests folder and, if
+using GitHub Actions, the .github folder. CampusSort.h is the Assignment 7
+header. This lab reuses RoomRecord and does not call sortRooms or require
+CampusSort.cpp. Edit RoomDispatch.cpp to implement the two functions.
+
+Run the validator at the root of this folder with Python 3 and a C++23
+compiler on PATH. It builds your code and runs nine named behavioral checks.
+The starter compiles but is expected to fail checks until you implement it.
+
+    python validate.py
+
+On macOS or Linux you can use python3 instead. The default compiler is g++.
+For MSVC, use a Visual Studio Developer PowerShell and run:
+
+    $env:CXX = "cl"
+    python validate.py
+
+Build the supplied three-room demonstration with GCC:
+
+    g++ -std=c++23 main.cpp RoomDispatch.cpp -o dispatch
+    ./dispatch
+
+On Windows PowerShell, run .\dispatch.exe. An MSVC alternative is:
+
+    cl /std:c++latest /EHsc main.cpp RoomDispatch.cpp /Fe:dispatch.exe
+    .\dispatch.exe
+
+Expected demo output:
+    10 | Library | 9
+    11 | Cafeteria | 7
+    52 | Media Center | 6
+
+If using the optional workflow, put these extracted files at the repository
+root. Write your own test separately so that rerunning the supplied checks
+still tests the original cases. See the Canvas assignment for the trace and
+submission requirements.

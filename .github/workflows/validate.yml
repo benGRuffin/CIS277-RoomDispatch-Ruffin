@@ -1,0 +1,11 @@
+name: Room dispatch lab checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run the C++23 public checks
+        run: python3 validate.py
